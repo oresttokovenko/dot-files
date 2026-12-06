@@ -97,6 +97,7 @@ cask "google-drive"                    # Google Drive sync
 cask "ghostty"                         # Terminal emulator
 cask "keycastr"                        # Keystroke visualizer
 cask "keymapp"                         # ZSA keyboard configurator
+cask "ladybird"                        # Web browser with an independent engine
 cask "microsoft-teams"                 # Team messaging
 cask "obsidian"                        # Knowledge base and note-taking
 cask "openinterminal"                  # Open terminal from Finder
