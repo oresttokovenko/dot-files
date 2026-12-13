@@ -16,10 +16,11 @@
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "skillPath": "skills/defuddle/SKILL.md",
-      "skillFolderHash": "72c1262fcb7abd3b846032d12dd8adefeb7da569",
+      "skillPath": "plugins/obsidian/skills/defuddle/SKILL.md",
+      "skillFolderHash": "e9030ba14bbab9a6607160ef81c9cc4caff68acd",
       "installedAt": "2026-09-12T23:28:59.625Z",
-      "updatedAt": "2026-10-09T16:25:01.881Z"
+      "updatedAt": "2026-12-13T01:17:38.139Z",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
     },
     "gws-admin-reports": {
       "installedAt": "2026-08-10T03:18:00.409Z",
@@ -422,64 +423,71 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "8c307f367c91bd974002f10f2be2965d642c13df",
+      "skillFolderHash": "a32f24407364c74c812b43c15926d638bee1e072",
       "pluginName": "humanizer",
       "installedAt": "2026-08-10T03:18:15.711Z",
-      "updatedAt": "2026-10-18T01:17:52.831Z"
+      "updatedAt": "2026-12-13T01:17:38.643Z",
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072"
     },
     "json-canvas": {
       "installedAt": "2026-09-12T23:28:59.626Z",
-      "skillFolderHash": "9df7971db7ffebf96f2a207840b9f4765aa11b04",
-      "skillPath": "skills/json-canvas/SKILL.md",
+      "skillFolderHash": "d12c019d3e0601518a6c0d0cd3fe03f85d44e5b0",
+      "skillPath": "plugins/obsidian/skills/json-canvas/SKILL.md",
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "updatedAt": "2026-09-12T23:28:59.626Z"
+      "updatedAt": "2026-12-13T01:17:38.215Z",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
     },
     "knap": {
       "installedAt": "2026-09-12T23:28:59.627Z",
-      "skillFolderHash": "f49e09ee53feece10378a1fb1194632581fb066a",
-      "skillPath": "skills/knap/SKILL.md",
+      "skillFolderHash": "69479d0ca78c2b3290a16492d5fd04fddd8f239a",
+      "skillPath": "plugins/obsidian/skills/knap/SKILL.md",
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "updatedAt": "2026-09-12T23:28:59.627Z"
+      "updatedAt": "2026-12-13T01:17:38.261Z",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
     },
     "last30days": {
       "source": "mvanhorn/last30days-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mvanhorn/last30days-skill.git",
       "skillPath": "skills/last30days/SKILL.md",
-      "skillFolderHash": "7cd6523b6c39cd5f349f4b57b5c69b16c54e943e",
+      "skillFolderHash": "c993aca571fc890d1946bee17f28c8d3a11486ec",
       "installedAt": "2026-09-12T23:28:20.115Z",
-      "updatedAt": "2026-10-18T01:17:57.546Z"
+      "updatedAt": "2026-12-13T01:17:40.926Z",
+      "commit": "3c8e96b510eff2d42de2b87468ea3210670a10b9"
     },
     "obsidian-bases": {
       "installedAt": "2026-09-12T23:28:59.627Z",
-      "skillFolderHash": "f3330f27de4d7907ead57d0f48672f4d3280bb77",
-      "skillPath": "skills/obsidian-bases/SKILL.md",
+      "skillFolderHash": "a8caaad0163e85df56a2383c9ce23e0a98514766",
+      "skillPath": "plugins/obsidian/skills/obsidian-bases/SKILL.md",
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "updatedAt": "2026-09-12T23:28:59.627Z"
+      "updatedAt": "2026-12-13T01:17:38.327Z",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
     },
     "obsidian-cli": {
       "installedAt": "2026-09-12T23:28:59.627Z",
-      "skillFolderHash": "96254a554e480359de7b685571876f2e7f9ba57d",
-      "skillPath": "skills/obsidian-cli/SKILL.md",
+      "skillFolderHash": "7895d744e94b22beeac2174a3fbe0835420f3697",
+      "skillPath": "plugins/obsidian/skills/obsidian-cli/SKILL.md",
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "updatedAt": "2026-09-12T23:28:59.627Z"
+      "updatedAt": "2026-12-13T01:17:38.373Z",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
     },
     "obsidian-markdown": {
       "installedAt": "2026-09-12T23:28:59.628Z",
-      "skillFolderHash": "4723197c6dc59abc29819da87863b1ac20b96095",
-      "skillPath": "skills/obsidian-markdown/SKILL.md",
+      "skillFolderHash": "9b92de4889980e903edfa2865f3401d08d782c3e",
+      "skillPath": "plugins/obsidian/skills/obsidian-markdown/SKILL.md",
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/kepano/obsidian-skills.git",
-      "updatedAt": "2026-09-12T23:28:59.628Z"
+      "updatedAt": "2026-12-13T01:17:38.456Z",
+      "commit": "9c9560a870fd490b0e1a847f2c8401a50e2d931d"
     },
     "perl-patterns": {
       "installedAt": "2026-10-09T16:23:10.764Z",
@@ -951,12 +959,13 @@
     },
     "simple-english": {
       "installedAt": "2026-10-09T16:23:16.458Z",
-      "skillFolderHash": "dc4493623b0648588e02a0062bed8bcaa535b1de",
+      "skillFolderHash": "eba2e47f10a70079f422226a70102d50e259102a",
       "skillPath": "skills/simple-english/SKILL.md",
       "source": "aminblg/simpleenglish",
       "sourceType": "github",
       "sourceUrl": "https://github.com/aminblg/simpleenglish.git",
-      "updatedAt": "2026-10-09T16:23:16.458Z"
+      "updatedAt": "2026-12-13T01:17:41.053Z",
+      "commit": "300432a9e4c473229a7049ab61b8ca2522d9214c"
     },
     "x-research": {
       "installedAt": "2026-08-10T03:18:17.189Z",
@@ -972,9 +981,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/wheresryan22/anatomy.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "e9488296a44211c42701ff71705b7901470ec78f",
+      "skillFolderHash": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
       "installedAt": "2026-10-11T19:43:24.733Z",
-      "updatedAt": "2026-10-18T01:18:01.160Z"
+      "updatedAt": "2026-12-13T01:17:43.107Z",
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
