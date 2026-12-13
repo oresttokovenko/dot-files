@@ -3,15 +3,6 @@
     "findSkillsPrompt": true
   },
   "skills": {
-    "baseline-ui": {
-      "installedAt": "2026-08-10T03:18:13.990Z",
-      "skillFolderHash": "e7c069cfe930e7a5fe4d6fe3314d5daefd5b7ebb",
-      "skillPath": "skills/baseline-ui/SKILL.md",
-      "source": "ibelick/ui-skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/ibelick/ui-skills.git",
-      "updatedAt": "2026-08-10T03:18:13.990Z"
-    },
     "defuddle": {
       "source": "kepano/obsidian-skills",
       "sourceType": "github",
