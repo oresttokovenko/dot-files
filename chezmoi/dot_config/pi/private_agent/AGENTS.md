@@ -17,6 +17,11 @@ scripts.
 - Full stdlib list: `perl -MModule::CoreList -e 'print "$_\n" for sort keys
   %{$Module::CoreList::version{$]}}'`; check one with `perl -MJSON::PP -e1`;
   module docs: `perldoc -T Module::Name`
+- Installed CPAN modules: YAML → `YAML::PP` (`Load`/`LoadFile`/`Dump`), CSV →
+  `Text::CSV_XS` (`csv(in => ..., headers => "auto")`), TOML → `TOML::Tiny`
+  (`from_toml`/`to_toml`), INI → `Config::Tiny`, HTML/XML → `Mojo::DOM58`,
+  files → `Path::Tiny`, HTTPS → `HTTP::Tiny` + `IO::Socket::SSL`, SQL/tabular →
+  `DBI` + `DBD::DuckDB`
 
 `sed`, `awk`, `python`, `curl` and `wget` are blocked by tool guards. Use
 perl instead of sed/awk/python and `xh` instead of curl/wget. Run

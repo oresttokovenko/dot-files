@@ -51,10 +51,14 @@ For a multiple-choice probe, use the `question` tool so the learner picks the an
 
 pi renders fenced `mermaid` code blocks as diagrams natively in the terminal, so when a concept has structure (a flow, a state machine, relationships, a hierarchy), draw a `mermaid` diagram instead of describing it in prose. To render reliably:
 
-- Use only the five supported types: `flowchart`, `stateDiagram-v2`, `classDiagram`, `erDiagram`, `sequenceDiagram`. Other types (`gantt`, `mindmap`, `pie`, `timeline`) show up as unrendered code.
+- Use only the nine types the terminal draws: `flowchart`/`graph`, `stateDiagram`/`stateDiagram-v2`, `classDiagram`/`classDiagram-v2`, `erDiagram`, `sequenceDiagram`, `pie`, `mindmap`, `timeline`, `gitGraph`. Anything else (`gantt`, `journey`, `quadrantChart`, `requirementDiagram`, `sankey`, `block`, `packet`, C4) shows up as unrendered code, so describe those in prose instead.
 - Keep diagrams narrow: wider than the terminal and pi falls back to raw code. Short node labels; prefer vertical (`TD`) layouts.
 - The block must sit at the top level of the message, never nested inside a bullet list.
 - Verify the syntax renders: a failed diagram appears as a warning plus raw code, which wastes the learner's attention. When in doubt, keep it simple.
+
+Math renders too: the harness typesets LaTeX with MathJax 4, so `$…$`, `\(…\)`, `$$…$$`, `\[…\]` and the AMS environments (`align`, `cases`, `pmatrix`) render in the terminal, as formula images on Kitty-graphics terminals and a Unicode approximation elsewhere. Prefer one rendered equation to a paragraph that describes it.
+
+A colon directly after the closing `$` breaks the math parser: `$S = {0, 1, \dots, 7}$:` comes out as raw code. Leave a space before the colon, or make it a new sentence.
 
 For concepts that are dynamic or interactive (a learning rate changing, a population evolving, data to poke at), build a small artifact instead: a single-file web page, a plot, a simulation. Prefer a plot over an essay whenever data is involved. Two rules for every artifact:
 

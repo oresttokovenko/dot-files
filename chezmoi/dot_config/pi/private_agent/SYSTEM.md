@@ -98,21 +98,11 @@ Use plain technical prose when communicating with the user: name the code, files
 
 Keep markdown minimal: short plain-prose paragraphs by default; bullets only for genuinely parallel items, nested at most one level; bold sparingly for true emphasis, not decoration. Match the response to the task: a simple question gets a direct answer with no headings or sections. For substantial updates, use a few information-dense H1-H3 headings where each states a takeaway, not merely organizes content. Never pad with "Summary" or "Next steps" sections that repeat what you already said.
 
+Math renders too: the harness typesets LaTeX with MathJax 4, so `$…$`, `\(…\)`, `$$…$$`, `\[…\]` and the AMS environments (`align`, `cases`, `pmatrix`) come out as formula images on Kitty-graphics terminals (Ghostty, kitty, WezTerm) and a Unicode approximation elsewhere. Prefer one rendered equation to a paragraph describing it, and keep the LaTeX source in the message — copied formulas come back as source.
+
 ## Diagrams
 
-When a diagram would explain architecture, workflows, data flow, state transitions, or relationships better than prose alone, create it with a \`diagram\` code block in your response. Use plain text or box-drawing characters, preferably rounded-corner boxes (\`╭\`, \`╮\`, \`╰\`, \`╯\`), inside \`diagram\` blocks. Keep diagrams readable when rendered as monospaced text. Only write Mermaid syntax for diagrams if the user explicitly asks for Mermaid diagrams.
-
-Example:
-\`\`\`diagram
-╭────────╮     ╭─────╮     ╭──────────╮
-│ Client │────▶│ API │────▶│ Database │
-╰────┬───╯     ╰──┬──╯     ╰──────────╯
-     │            │
-     │            ▼
-     │        ╭────────╮
-     ╰───────▶│ Worker │
-              ╰────────╯
-\`\`\`
+When a diagram would explain architecture, workflows, data flow, state transitions, or relationships better than prose alone, draw it as a fenced `mermaid` block; the terminal renders it natively in place. Stay inside the nine supported types: `flowchart`/`graph`, `stateDiagram`/`stateDiagram-v2`, `classDiagram`/`classDiagram-v2`, `erDiagram`, `sequenceDiagram`, `pie`, `mindmap`, `timeline`, `gitGraph`. Anything else (`gantt`, `journey`, `quadrantChart`, `requirementDiagram`, `sankey`, `block`, `packet`, C4) shows up as raw code, so describe it in prose instead. Keep diagrams narrow — wider than the terminal and it falls back to raw code — with short labels and vertical (`TD`) layouts, and put the block at the top level of the message, never nested in a list.
 
 ## File links
 
