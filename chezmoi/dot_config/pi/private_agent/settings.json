@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "theme": "dark-custom",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
@@ -23,7 +23,6 @@
     "npm:pi-subagents",
     "npm:pi-context-view",
     "npm:pi-web-access",
-    "npm:pi-claude-bridge",
     "npm:pi-better-render",
     "npm:pi-zentui",
     "npm:@narumitw/pi-starship",
@@ -55,50 +54,59 @@
     }
   },
   "subagents": {
-    "defaultModel": "opencode-go/glm-5.3-flash",
+    "defaultModel": "opencode-go/deepseek-v4.1-flash",
     "defaultThinking": "max",
     "agentOverrides": {
       "scout": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "thinking": "off"
+        "thinking": "low"
       },
       "worker": {
-        "model": "opencode-go/glm-5.3-flash",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "max"
       },
       "delegate": {
-        "model": "opencode-go/glm-5.3-flash"
-      },
-      "researcher": {
-        "model": "opencode-go/gemini-4-argon"
-      },
-      "evidence-auditor": {
-        "model": "opencode-go/kimi-k3.1-pro"
-      },
-      "reviewer": {
-        "model": "opencode-go/kimi-k3.1-pro",
+        "model": "opencode-go/deepseek-v4.1-flash",
         "thinking": "max"
       },
+      "researcher": {
+        "model": "opencode-go/gemini-4-argon",
+        "thinking": "medium"
+      },
+      "evidence-auditor": {
+        "model": "opencode-go/kimi-k3.1-pro",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high"
+      },
       "oracle": {
-        "model": "claude-bridge/claude-opus-5-5",
-        "thinking": "max",
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "xhigh",
         "defaultContext": "fresh"
       }
     }
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-starship\",\"scope\":\"user\"}": "0.67.2",
-    "{\"source\":\"npm:pi-copy-message\",\"scope\":\"user\"}": "4.0.15",
+    "{\"source\":\"npm:@narumitw/pi-starship\",\"scope\":\"user\"}": "0.70.2",
+    "{\"source\":\"npm:pi-copy-message\",\"scope\":\"user\"}": "4.0.19",
     "{\"source\":\"npm:pi-effort\",\"scope\":\"user\"}": "0.1.1",
-    "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "1.9.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.1",
-    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.8.4",
+    "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.4.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-apple-fm\",\"scope\":\"user\"}": "0.1.1"
   },
   "pi-effort": {
     "modelEffort": {
-      "opencode-go/kimi-k3.1-pro": "high"
+      "opencode-go/kimi-k3.1-pro": "max",
+      "anthropic/claude-opus-5-5": "xhigh",
+      "anthropic/claude-sonnet-5-5": "xhigh"
     }
-  }
+  },
+  "warnings": {
+    "anthropicExtraUsage": false
+  },
+  "hideThinkingBlock": false
 }
