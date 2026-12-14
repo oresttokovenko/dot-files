@@ -101,6 +101,7 @@ require("lsp.buf_ls")
 require("lsp.bzl")
 require("lsp.bazelrc_ls")
 require("lsp.quint")
+require("lsp.lean")
 local ok, _ = pcall(require, "lsp.alloy_ls")
 if not ok then
   vim.notify("alloy not found - install via: brew install alloy-analyzer", vim.log.levels.WARN)

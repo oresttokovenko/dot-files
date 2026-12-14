@@ -153,9 +153,9 @@ vim.keymap.set("n", "<leader>gc", telescope("git_commits"), { desc = "Git commit
 
 -- Gitsigns
 local gitsigns = require("gitsigns")
-vim.keymap.set("n", "hn", gitsigns.next_hunk, { desc = "Next git hunk" })
-vim.keymap.set("n", "hp", gitsigns.prev_hunk, { desc = "Previous git hunk" })
-vim.keymap.set("n", "<leader>gp", gitsigns.preview_hunk, { desc = "Preview git hunk" })
+vim.keymap.set("n", "<leader>gn", gitsigns.next_hunk, { desc = "Next git hunk" })
+vim.keymap.set("n", "<leader>gp", gitsigns.prev_hunk, { desc = "Previous git hunk" })
+vim.keymap.set("n", "<leader>ghp", gitsigns.preview_hunk, { desc = "Preview git hunk" })
 vim.keymap.set("n", "<leader>gs", gitsigns.stage_hunk, { desc = "Stage git hunk" })
 vim.keymap.set("n", "<leader>gu", gitsigns.undo_stage_hunk, { desc = "Undo stage hunk" })
 vim.keymap.set("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset git hunk" })
