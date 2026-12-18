@@ -25,8 +25,7 @@
     "npm:pi-web-access",
     "npm:pi-better-render",
     "npm:pi-zentui",
-    "npm:@narumitw/pi-starship",
-    "npm:pi-apple-fm"
+    "npm:@narumitw/pi-starship"
   ],
   "piVimMode": {
     "preset": "prompt-safe",
@@ -95,8 +94,7 @@
     "{\"source\":\"npm:pi-autoresearch\",\"scope\":\"user\"}": "2.4.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.10.0",
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-apple-fm\",\"scope\":\"user\"}": "0.1.1"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0"
   },
   "pi-effort": {
     "modelEffort": {
