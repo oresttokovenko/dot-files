@@ -47,7 +47,7 @@ brew "quint"                           # Quint formal specification language and
 
 # C / C++
 brew "gcc"                             # GNU Compiler Collection
-brew "llvm"                            # LLVM toolchain (clang, lldb - keg-only)
+brew "llvm"                            # LLVM tools (clang-tidy); keg-only, appended to PATH so Apple clang stays default
 
 # JavaScript / TypeScript
 brew "bun"                             # JavaScript/TypeScript runtime
@@ -89,12 +89,8 @@ cask "appcleaner"                      # App uninstaller
 cask "caffeine"                        # Prevent sleep
 cask "chatgpt"                         # OpenAI ChatGPT desktop app
 cask "claude"                          # Anthropic Claude desktop app
-cask "cloudflare-warp"                 # Cloudflare WARP VPN client
-cask "discord"                         # Chat and voice
 cask "font-jetbrains-mono-nerd-font"   # Nerd Font for terminal/editor
 cask "font-sf-mono-nerd-font-ligaturized" # Nerd Font for terminal/editor
-cask "google-chrome"                   # Web browser
-cask "google-drive"                    # Google Drive sync
 cask "ghostty"                         # Terminal emulator
 cask "keycastr"                        # Keystroke visualizer
 cask "keymapp"                         # ZSA keyboard configurator
@@ -103,19 +99,7 @@ cask "microsoft-teams"                 # Team messaging
 cask "obsidian"                        # Knowledge base and note-taking
 cask "openinterminal"                  # Open terminal from Finder
 cask "openlogi"                        # Logitech device manager (open source)
-cask "plex"                            # Media server client
 cask "rectangle"                       # Window management
-cask "snowflake-snowsql"               # Snowflake SQL CLI (used by vim-dadbod)
 cask "spotify"                         # Music streaming
 cask "the-unarchiver"                  # Archive extraction
 cask "zed"                             # Code editor
-cask "zoom"                            # Video conferencing
-cask "slack"                           # Team messaging
-cask "temurin@21"                      # OpenJDK 21 LTS
-
-
-# Mac App Store Apps - General
-mas "Dropover - Easier Drag & Drop", id: 1355679052
-mas "Be Focused Pro", id: 961632517
-mas "Gifski", id: 1351639930
-mas "SnippetsLab", id: 1006087419

@@ -1,9 +1,24 @@
 # Personal-only packages — install with: brew bundle --file=Brewfile.personal
 
 cask "1password"                         # Password manager
+cask "discord"                           # Chat and voice
+cask "google-drive"                      # Google Drive sync
+cask "plex"                              # Media server client
 cask "plex-media-server"                 # Media server
 cask "telegram"                          # Messaging
 cask "transmission"                      # BitTorrent client
 cask "vlc"                               # Media player
 cask "whatsapp"                          # Messaging
+cask "zoom"                              # Video conferencing
 brew "netlify-cli"                       # Netlify deployment CLI
+
+# On work machines company IT usually installs these, outside Homebrew
+cask "cloudflare-warp"                   # Cloudflare WARP VPN client
+cask "google-chrome"                     # Web browser
+cask "slack"                             # Team messaging
+
+# Mac App Store apps
+mas "Dropover - Easier Drag & Drop", id: 1355679052
+mas "Be Focused Pro", id: 961632517
+mas "Gifski", id: 1351639930
+mas "SnippetsLab", id: 1006087419

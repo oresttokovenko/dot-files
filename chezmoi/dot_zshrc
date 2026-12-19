@@ -45,7 +45,9 @@ export HEXYL_COLOR_OFFSET="bright white"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 export PATH="$HOME/Library/Application Support/bob/nvim-bin:$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
-export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+# llvm is keg-only. Appended, not prepended: Apple's clang/clang++ in /usr/bin stay
+# the default compiler, and only llvm-only tools (clang-tidy) resolve from here.
+export PATH="$PATH:/opt/homebrew/opt/llvm/bin"
 # rustup is keg-only (conflicts with rust), so brew won't relink it on upgrade.
 # Appended, not prepended: ~/.cargo/bin keeps owning cargo/rustc; this only
 # restores `rustup` itself (plus rustfmt/rust-analyzer, absent from ~/.cargo/bin).
