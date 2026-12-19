@@ -1,6 +1,7 @@
 {
   "lastChangelogVersion": "1.10.0",
   "theme": "dark-custom",
+  "shellCommandPrefix": "[ -f ~/.agents/.env ] && . ~/.agents/.env",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
   "defaultThinkingLevel": "max",
