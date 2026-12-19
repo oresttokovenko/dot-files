@@ -39,7 +39,7 @@ local ensure_installed = {
   "rubocop",
   "buf",
   -- Bazel
-  "bzl",
+  "starpls",
   "bazelrc-lsp",
   -- Java (jdtls is started via ftplugin/java.lua, not vim.lsp.enable)
   "jdtls",
@@ -98,7 +98,7 @@ require("lsp.mdx_analyzer")
 require("lsp.marksman")
 require("lsp.ruby_ls")
 require("lsp.buf_ls")
-require("lsp.bzl")
+require("lsp.starpls")
 require("lsp.bazelrc_ls")
 require("lsp.quint")
 require("lsp.lean")

@@ -9,6 +9,7 @@
 .config/nvim/.claude
 .config/nvim/autoload/db/adapter/duckdb_custom.vim
 .config/nvim/lua/lsp/basedpyright.lua
+.config/nvim/lua/lsp/bzl.lua
 .config/nvim/lua/lsp/clangd.lua
 .config/nvim/lua/lsp/ruff.lua
 .config/nvim/lua/lsp/sqlls.lua
