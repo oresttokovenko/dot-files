@@ -18,6 +18,7 @@ cask "google-chrome"                     # Web browser
 cask "slack"                             # Team messaging
 
 # Mac App Store apps
+brew "mas"                               # Mac App Store CLI, installs the apps below
 mas "Dropover - Easier Drag & Drop", id: 1355679052
 mas "Be Focused Pro", id: 961632517
 mas "Gifski", id: 1351639930

@@ -29,7 +29,6 @@ brew "xh"                              # HTTP client, httpie replacement
 brew "jq"                              # JSON processor
 brew "jump"                            # Quick directory navigation
 brew "just"                            # Command runner
-brew "mas"                             # Mac App Store command line interface
 brew "meson"                           # Build system
 brew "pkl"                             # Apple's configuration language
 brew "prek"                            # Git hook manager (pre-commit compatible)
