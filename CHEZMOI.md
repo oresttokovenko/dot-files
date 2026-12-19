@@ -53,7 +53,7 @@ Deleting a file from the source stops managing it but leaves every machine's cop
 1. On the machine making the change, `chezmoi destroy <target>` (source, home and state in one step).
 2. Add the target path to `chezmoi/.chezmoiremove`; `chezmoi apply` deletes it on every other machine.
 
-A managed file always wins over `.chezmoiremove`, so a work repo can keep a file this repo dropped without editing the list. Do not list paths another tool still installs (skills from the skills CLI or obsidian-wiki), or every apply will delete them.
+Never list a path that any repo still manages, including the work repo: chezmoi 2.75 stops every command with `inconsistent state` when a target is both managed and listed. If the work repo needs a file listed here, it deletes that line in its copy of `.chezmoiremove`. Do not list paths another tool still installs (skills from the skills CLI or obsidian-wiki), or every apply will delete them.
 
 ## Repository Layout
 

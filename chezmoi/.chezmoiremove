@@ -1,8 +1,8 @@
 # Targets this repo used to manage and dropped on purpose. `chezmoi apply`
-# deletes any copy still on a machine; a managed file always wins over this list.
+# deletes any copy still on a machine. Never list a path any repo still manages
+# (including the work repo): chezmoi 2.75 stops with "inconsistent state".
 # Only list paths nothing will reinstall: not skills the skills CLI or
 # obsidian-wiki still installs.
-.agents/AGENTS.md
 .agents/skills/baseline-ui
 .agents/skills/ponymail/ponymail.sh
 .config/nvim/.chezmoiignore
