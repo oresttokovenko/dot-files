@@ -76,7 +76,7 @@ chezmoi git -- push                    # 5. Push to remote
 ### Repo-root assets are not managed files
 
 If the source has a `.chezmoiroot` file, the managed tree is that subdirectory
-(e.g. `chezmoi/`), while repo-root assets (`Brewfile`, `setup.sh`, `sync.sh`,
+(e.g. `chezmoi/`), while repo-root assets (`Brewfile`, `setup.sh`,
 `macos.sh`) are plain tracked files. For these, `chezmoi diff`/`chezmoi add`
 fail with "not managed" — edit the source file directly and commit with
 `chezmoi git --`:

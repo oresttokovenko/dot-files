@@ -1,66 +1,64 @@
-# Chezmoi Multi-Context Setup
+# Chezmoi Setup: Personal and Work
 
-This repo is the **base layer**. It goes on every machine. It never contains work credentials, hostnames, or employer-specific values. Those live in a separate **work layer** that is managed by its own Chezmoi source.
+This repo (`oresttokovenko/dot-files`, public) is the personal config and the base for every machine. A work machine uses a private work repo that merges this one. Every machine has exactly one chezmoi context: `~/.local/share/chezmoi`, plain `chezmoi` commands, no second source or config.
 
-## The Two Layers
+## Two Repos, One Direction
 
-Chezmoi has no native cross-source reconciliation. Two contexts managing the same target path will cause `apply` and `status` to flip-flop. Each target file must have exactly one owner.
-
-The base and work contexts manage **disjoint target paths**. The only composition mechanism is optional `.local` includes: the base owns `~/.zshrc` and sources `~/.zshrc.local` if it exists; the work layer may own `~/.zshrc.local`.
-
-| | Base layer | Work layer |
+| | Personal machine | Work machine |
 |---|---|---|
-| Repo | `oresttokovenko/dot-files` | `$WORK_DOTFILES_REPO` |
-| Source | `~/.local/share/chezmoi` | `~/.local/share/chezmoi-work` |
-| Config | `~/.config/chezmoi/chezmoi.toml` | `~/.config/chezmoi-work/chezmoi.toml` |
-| Cache | `~/.cache/chezmoi` | `~/.cache/chezmoi-work` |
-| State | `~/.config/chezmoi/chezmoistate.boltdb` | `~/.config/chezmoi-work/chezmoistate.boltdb` |
+| Source | `~/.local/share/chezmoi` | `~/.local/share/chezmoi` |
+| `origin` | `oresttokovenko/dot-files` | private work repo (work GitHub org) |
+| Extra remote | none | `personal` → this repo, fetch-only |
 
-**One-target-one-owner rule:** never let both contexts claim the same file or directory. In particular, do not use `exact_` directories in one context if the other context manages files inside them.
+Changes flow personal → work only. The work machine merges this repo into the work repo, resolves conflicts there, and pushes the result to the work repo. Nothing is ever pushed from a work machine to this repo; the `personal` remote's push URL is disabled to enforce that.
 
-`~/.config/pi` is a known shared parent. Each layer owns a subdirectory of it
-(`agent/` and `work-agent/`), so both contexts manage the directory itself. Leave
-it at the default mode in both — no attribute prefix, no `exact_` — or `apply` in
-one context will report drift produced by the other.
+This repo is public: keep work values (email, models, vendors, hosts, credentials) out of it. They live in the work repo.
 
-## What Goes Where
+## Where Work Differences Go
 
-| Target | Owner | Notes |
-|--------|-------|-------|
-| `~/.zshrc` | Base | Shared shell config. Sources `~/.zshrc.local` if present |
-| `~/.gitconfig` | Base | Shared Git settings. Includes `~/.gitconfig.local` if present |
-| `~/.zshrc.local` | Work | Work PATH, aliases, VPN helpers, etc. |
-| `~/.gitconfig.local` | Work | Work email, commit signing key, etc. |
-| `~/.config/nvim/**` | Base | Editor configuration, incl. `nvim-version` (the bob-tracked Neovim version) |
-| `~/Library/Application Support/bob/config.json` | None | Machine-local bob config — recreate per machine, see [Neovim version (bob)](#neovim-version-bob) |
-| `~/.config/amp/**` | None | Untracked for now — `setup.sh` installs amp on every machine (curl), the base tracks only its nvim plugin; config is left machine-local |
-| `~/.config/claude/**` | Work | Work-specific tool configs |
-| `~/.config/pi/agent/**` | Base | Pi config: `settings.json`, `SYSTEM.md`, themes. Source dir carries `private_` so the directory stays 700 |
-| `~/.config/pi/work-agent/**` | Work | Work Pi config, and the active one on work machines: `~/.zshrc.local` overrides `PI_CODING_AGENT_DIR`, which the base `.zshrc` sets to `.../pi/agent` |
+In order of preference:
 
-The base provides extension hooks; the work layer fills them. The base never references work content directly.
+1. **Work-only files**: files this repo never contains, so merges never conflict on them. The hooks below exist for this.
+2. **Edit a shared file in the work repo**: git merges it cleanly as long as this repo does not change the same lines. Resolve conflicts at merge time.
+3. **Template in this repo** (`.tmpl` with a generic condition): only for a line both sides keep changing. Edit templates with `chezmoi edit`; `re-add` skips them.
 
-The two Pi agent directories are independent. `PI_CODING_AGENT_DIR` selects which
-one a machine reads, and a work machine points it at `work-agent/`, so the base's
-`agent/settings.json` — including its `subagents` fleet — does not apply there.
+| Target | Lives in | Notes |
+|--------|----------|-------|
+| `~/.zshrc` | This repo | Sources `~/.zshrc.local` near the end |
+| `~/.zshrc.local` | Work repo only | Work PATH, aliases, VPN helpers, `PI_CODING_AGENT_DIR` override |
+| `~/.gitconfig` | This repo | Includes `~/.gitconfig.local` last, so its values win |
+| `~/.gitconfig.local` | Work repo only | Work email, commit signing key |
+| `~/.config/pi/agent/**` | This repo | Personal Pi config. Source dir carries `private_` so the directory stays 700 |
+| `~/.config/pi/work-agent/**` | Work repo only | Work Pi config and models |
+| `~/.config/claude/**` | Work repo only | Work-specific tool configs |
+| `~/.config/nvim/**` | This repo | Includes `nvim-version` (the bob-tracked Neovim version) |
+| `~/Library/Application Support/bob/config.json` | Not managed | Recreate per machine, see [Neovim version (bob)](#neovim-version-bob) |
+| `~/.config/amp/**` | Not managed | `setup.sh` installs amp; config stays machine-local |
 
-That divergence is deliberate, not drift. The work layer's fleet is restricted to
-the models approved there, so the base's choices may not even be reachable on that
-machine and are not the appropriate ones for it. Do not "fix" the difference by
-copying the base fleet across, and do not record the approved vendors here.
+### Pi agent directories
+
+`PI_CODING_AGENT_DIR` selects which Pi config a machine reads. The base `.zshrc` sets it to `.../pi/agent`; the work `~/.zshrc.local` points it at `.../pi/work-agent`. Anything derived from it (the `PI_BETTER_RENDER_*` dirs) is exported after the `.zshrc.local` hook so it follows the override.
+
+The work fleet is restricted to the models approved there, so the two directories differ on purpose. Do not copy the personal fleet across, and do not record the approved vendors in this repo.
+
+### Generated files
+
+`chezmoi/dot_config/nvim/nvim-pack-lock.json` and `chezmoi/dot_agents/dot_skill-lock.json` are written by tools. This repo owns them; the work machine takes them as-is:
+
+- On a work machine, re-add specific paths (`chezmoi re-add <target>`), never bare `chezmoi re-add`, so local lockfile churn is not captured.
+- On a merge conflict, take this repo's version: `chezmoi git -- checkout --theirs -- <path>`, then `chezmoi git -- add <path>`.
 
 ## Repository Layout
 
 The repo root is a plain git repository, not the chezmoi source root:
 
-- `chezmoi/` — the actual chezmoi source tree (see `.chezmoiroot`); target paths are relative to it
-- `Brewfile`, `Brewfile.personal`, `Brewfile.work` — Homebrew bundles (see below)
-- `setup.sh` — new-machine bootstrap: installs Homebrew, runs `brew bundle --file=Brewfile`, installs amp (curl) and pi
-- `sync.sh` — pulls drift from `$HOME` back into the source (`chezmoi re-add`)
-- `macos.sh` — macOS defaults / configuration script
-- `CHEZMOI.md` — this file
+- `chezmoi/`: the actual chezmoi source tree (see `.chezmoiroot`); target paths are relative to it
+- `Brewfile`, `Brewfile.personal`, `Brewfile.work`: Homebrew bundles (see below)
+- `setup.sh`: new-machine bootstrap; installs Homebrew, runs `brew bundle --file=Brewfile`, installs amp (curl) and pi
+- `macos.sh`: macOS defaults / configuration script
+- `CHEZMOI.md`: this file
 
-`chezmoi init --apply` deploys the `chezmoi/` tree; the repo-root scripts come along with the clone and are run manually. After pulling changes that touch `chezmoi/.chezmoi.toml.tmpl`, run `chezmoi init` — its hash is recorded in the state db on init only, and skipping that step makes every command warn "config file template has changed".
+`chezmoi init --apply` deploys the `chezmoi/` tree; the repo-root scripts come along with the clone and are run manually. After pulling or merging changes that touch `chezmoi/.chezmoi.toml.tmpl`, run `chezmoi init`. Its hash is recorded in the state db on init only, and skipping that step makes every command warn "config file template has changed".
 
 ## Setting Up a New Machine
 
@@ -73,24 +71,16 @@ chezmoi init --apply oresttokovenko/dot-files
 ### Work laptop
 
 ```bash
-# 1. Base layer (pull only on work machines)
-chezmoi init oresttokovenko/dot-files
-chezmoi apply
-
-# 2. Work layer (the work repo must contain its own .chezmoi.toml.tmpl)
-chezmoi init \
-  --source ~/.local/share/chezmoi-work \
-  --config-path ~/.config/chezmoi-work/chezmoi.toml \
-  "$WORK_DOTFILES_REPO"
-chezmoi \
-  --source ~/.local/share/chezmoi-work \
-  --config ~/.config/chezmoi-work/chezmoi.toml \
-  apply
+chezmoi init --apply "$WORK_DOTFILES_REPO"
+chezmoi git -- remote add personal https://github.com/oresttokovenko/dot-files.git
+chezmoi git -- remote set-url --push personal DISABLE
 ```
+
+If the work repo did not start as a copy of this one, the first merge needs `--allow-unrelated-histories`.
 
 ### Neovim version (bob)
 
-Bob (installed via `Brewfile`) records the used Neovim version in `~/.config/nvim/nvim-version`, which the base layer versions. On a new machine, recreate bob's machine-local config, then install the tracked version:
+Bob (installed via `Brewfile`) records the used Neovim version in `~/.config/nvim/nvim-version`, which this repo versions. On a new machine, recreate bob's machine-local config, then install the tracked version:
 
 ```bash
 mkdir -p "$HOME/Library/Application Support/bob"
@@ -102,90 +92,44 @@ EOF
 bob sync
 ```
 
-- The path must use `$HOME`, not `~` — bob does not expand `~`.
+- The path must use `$HOME`, not `~`; bob does not expand `~`.
 - `bob use <version>` rewrites the version file (no-op switches skip it); commit the changed file to update the synced version on other machines.
-
-## Aliases
-
-These aliases exist to make the **second-layer (work) config** reachable from the shell. The work layer is a separate chezmoi context with its own source, config, cache, and state — every `czw` command is `chezmoi` pointed at that second config. Without the alias you would have to type the `--source`/`--config` flags on every call.
-
-Add them to `~/.zshrc.local` on work machines:
-
-```bash
-alias czp='chezmoi'
-alias czw='chezmoi \
-  --source ~/.local/share/chezmoi-work \
-  --config ~/.config/chezmoi-work/chezmoi.toml'
-```
-
-- `czp` — plain `chezmoi`, the base context (shorthand only)
-- `czw` — the **second layer**: chezmoi bound to the work source and config
-
-Until the work layer exists, `czw` has nothing to target and can be omitted entirely — a single-context machine only needs plain `chezmoi` (or `czp`).
-
-The shorter config-only alias works only when the work config explicitly sets `sourceDir`. The work repository must contain a `.chezmoi.toml.tmpl` with these defaults:
-
-```toml
-sourceDir = "{{ .chezmoi.homeDir }}/.local/share/chezmoi-work"
-cacheDir = "{{ .chezmoi.homeDir }}/.cache/chezmoi-work"
-persistentState = "{{ .chezmoi.homeDir }}/.config/chezmoi-work/chezmoistate.boltdb"
-
-[git]
-    autoCommit = false
-    autoPush = false
-```
-
-With that config the short alias is valid:
-
-```bash
-alias czw='chezmoi --config ~/.config/chezmoi-work/chezmoi.toml'
-```
 
 ## Daily Operations
 
 ### Personal machine
 
-```bash
-czp update
-czp edit ~/.zshrc
-czp apply
-```
-
-The base may be committed and pushed only from a personal machine.
-
-### Work machine, base context
+Edit the live file, then pull it into the source and push:
 
 ```bash
-czp update
-czp diff
-czp apply
+chezmoi re-add ~/.config/nvim/init.lua
+chezmoi git -- add -A
+chezmoi git -- commit -m "nvim: <what changed>"
+chezmoi git -- push
 ```
 
-Do not run `czp add`, `czp edit`, `czp re-add`, or `czp git push` from the base context on a work machine.
+`chezmoi push` also works but takes no commit message. Templated files (`*.tmpl`) are skipped by `re-add`; edit those with `chezmoi edit <target>`.
 
-### Work machine, work context
+### Work machine: bring in personal changes
 
 ```bash
-czw update
-czw edit ~/.zshrc.local
-czw apply ~/.zshrc.local
+chezmoi git -- fetch personal
+chezmoi git -- merge personal/main     # resolve conflicts here
+chezmoi diff
+chezmoi apply
+chezmoi git -- push                    # to the work repo
 ```
 
-The work context may commit and push only to the work repository.
+### Work machine: work-only change
 
-## Extension Hooks in the Base
-
-- `~/.zshrc` loads `~/.zshrc.local`
-- `~/.gitconfig` includes `~/.gitconfig.local`
-
-Need more? Add an empty include hook to the base (for example, `.ssh/config.d/*`), then let the work layer drop the actual file there.
+Same as the personal flow (`chezmoi re-add <target>`, commit, push); it lands in the work repo only.
 
 ## Brewfiles
 
 | File | Owner | Notes |
 |------|-------|-------|
-| `Brewfile` | Base | Shared tools and apps for every machine; installed by `setup.sh` |
-| `Brewfile.personal` | Personal | Personal-only apps |
-| `Brewfile.work` | Base repo | Work-only tools; NOT installed by `setup.sh` — run `brew bundle --file=Brewfile.work` manually on work machines |
+| `Brewfile` | This repo | Shared tools and apps for every machine; installed by `setup.sh` |
+| `Brewfile.personal` | This repo | Personal-only apps |
+| `Brewfile.work` | This repo | Work-only tools; NOT installed by `setup.sh`. Run `brew bundle --file=Brewfile.work` manually on work machines |
 
-`setup.sh` runs `brew bundle --file=Brewfile` only. Work packages live in this repo so work machines pull them with the same dotfiles clone; there is no separate work repository (yet).
+`setup.sh` runs `brew bundle --file=Brewfile` only.

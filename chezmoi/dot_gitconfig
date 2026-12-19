@@ -22,6 +22,6 @@
 	# Show diff from upstream to HEAD
 	diffs = diff --name-only @{u}..HEAD
 
-# Machine-specific local overrides (managed by a separate chezmoi layer, e.g. work)
+# Machine-specific overrides; the work repo adds this file (e.g. work email). Last, so it wins.
 [include]
 	path = ~/.gitconfig.local
