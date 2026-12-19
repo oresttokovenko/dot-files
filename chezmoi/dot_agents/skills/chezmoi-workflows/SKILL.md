@@ -8,6 +8,17 @@ allowed-tools: Read, Edit, Bash
 
 > **Self-Evolving Skill**: This skill improves through use. If instructions are wrong, parameters drifted, or a workaround was needed — fix this file immediately, don't defer. Only update for real, reproducible issues.
 
+## Local Policy (overrides examples below)
+
+On this dotfiles setup these rules win over the generic examples in this skill:
+
+- One source per machine at `~/.local/share/chezmoi`, plain `chezmoi` commands; no custom `sourceDir` and no second source or config.
+- Personal machine: origin is `oresttokovenko/dot-files` (public). Work machine: origin is the private work repo; the personal repo is fetched by URL into `base/main` and merged, never rebased, and never added as a remote. Never add the personal repo as a remote on a work machine (section 8 is reference only).
+- Work machines have `WORK.md` at the work repo root with the work-layer procedures (sync script/czsync, derived work Pi settings, work-only skills). Read it before syncing.
+- Work machines: changes flow personal → work only. Do not `chezmoi re-add` a shared base file (like `~/.zshrc`) on a work machine; make personal-base changes on the personal machine. Work-only shell settings go in `~/.zshrc.local` (work repo only).
+- Never bare `chezmoi re-add` or bare `chezmoi apply` when tool-written files may be dirty (`~/.gitconfig`, `registry-roles.json`, lockfiles, `settings.json`): run `chezmoi status` / `chezmoi diff`, back up live values if needed, and re-add specific paths.
+- Do not use `chezmoi update`: it pulls with `--rebase` and applies. Pull or fetch, review the diff, then apply (section 4).
+
 ## When to Use This Skill
 
 Use this skill when:
@@ -75,7 +86,7 @@ chezmoi git -- commit -m "zsh: <what changed>"   # 5. Commit
 chezmoi git -- push                    # 6. Push to remote
 ```
 
-`re-add` skips templates (`*.tmpl`); edit those with `chezmoi edit <target>`.
+`re-add` skips templates (`*.tmpl`); edit those with `chezmoi edit <target>`. On a work machine, work-only shell settings belong in `~/.zshrc.local` (work repo only), not in the shared `~/.zshrc`.
 
 ### Repo-root assets are not managed files
 
@@ -113,12 +124,27 @@ chezmoi git -- push                    # 4. Push to remote
 
 ## 4. Sync from Remote
 
-Pull changes from GitHub and apply to home directory:
+Pull changes from GitHub, review, then apply:
 
 ```bash
-chezmoi update                         # 1. Pull + apply (single command)
-chezmoi verify                         # 2. Verify all files match source
-chezmoi status                         # 3. Confirm no drift
+chezmoi git -- pull --no-rebase        # 1. Pull source changes only (merge, never rebase)
+chezmoi diff                           # 2. Review what apply would change in home
+chezmoi apply --dry-run --verbose      # 3. Dry run
+chezmoi apply                          # 4. Apply after review
+chezmoi verify                         # 5. Verify all files match source
+chezmoi status                         # 6. Confirm no unexpected drift
+```
+
+Do not use `chezmoi update`: it runs `git pull --rebase --autostash` then apply; rebase inverts `--ours`/`--theirs` on conflicts and a blind apply can overwrite tool-written values.
+
+On a work machine, bring in personal base changes with a merge (never rebase):
+
+```bash
+chezmoi git -- fetch https://github.com/oresttokovenko/dot-files.git +main:refs/remotes/base/main
+chezmoi git -- merge base/main          # merge, not rebase; resolve conflicts here
+chezmoi diff
+chezmoi apply
+chezmoi git -- push                     # to the work repo
 ```
 
 ---
@@ -130,8 +156,9 @@ Re-add only the files you meant to change, by path:
 ```bash
 chezmoi status                         # 1. Review all drift
 chezmoi re-add ~/.zshrc ~/.config/nvim/init.lua   # 2. Re-add the intended files
-chezmoi git -- add -A && chezmoi git -- commit -m "<scope>: <what changed>"   # 3. Commit
-chezmoi git -- push                    # 4. Push to remote
+chezmoi git -- add chezmoi/dot_zshrc chezmoi/dot_config/nvim/init.lua   # 3. Stage only those source paths
+chezmoi git -- commit -m "<scope>: <what changed>"   # 4. Commit
+chezmoi git -- push                    # 5. Push to remote
 ```
 
 Avoid bare `chezmoi re-add`: it captures every drifted file, including lockfiles
@@ -166,7 +193,9 @@ chezmoi apply                          # Deploy to home directory
 
 ---
 
-## 7. Configure Source Directory
+## 7. Configure Source Directory (reference only)
+
+This setup keeps the source at `~/.local/share/chezmoi`; do not move it. Generic steps follow, for reference only:
 
 Move source to custom location (e.g., for multi-account SSH):
 
@@ -190,7 +219,9 @@ chezmoi source-path                    # Should show new location
 
 ---
 
-## 8. Change Remote
+## 8. Change Remote (reference only)
+
+This setup has one source per machine. Never add the personal repo as a remote on a work machine; work machines fetch the personal repo by URL into `base/main` and merge. Change a remote only when moving a machine to a new repo:
 
 Switch to different GitHub account or repository:
 
@@ -352,7 +383,7 @@ chezmoi doctor | grep -v "^ok"         # Show only warnings and errors
 | ------------------ | -------------------------- | ---------------------------------------------- |
 | chezmoi not found  | Not installed              | Install via `brew install chezmoi`             |
 | Source path empty  | Not initialized            | Run `chezmoi init`                             |
-| Git remote not set | Missing GitHub repo        | Run `chezmoi git -- remote add origin URL`     |
+| Git remote not set | Missing GitHub repo        | Restore the machine's single origin (personal or work repo); never add the personal repo as a remote on a work machine |
 | Apply fails        | Template error             | Check template syntax with `chezmoi diff`      |
 | Merge conflicts    | Diverged source and target | Use `chezmoi merge` to resolve                 |
 | Secrets detected   | Plain text credentials     | Use chezmoi templates with 1Password/Doppler   |

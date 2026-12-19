@@ -2,6 +2,8 @@
 
 This repo (`oresttokovenko/dot-files`, public) is the personal config and the base for every machine. A work machine uses a private work repo that merges this one. Every machine has exactly one chezmoi context: `~/.local/share/chezmoi`, plain `chezmoi` commands, no second source or config.
 
+On a work machine, read `WORK.md` in the work repo before any chezmoi work: it documents the work layer (sync script/czsync, derived work Pi settings, work-only skills). This file documents the base and the shared rules.
+
 ## Two Repos, One Direction
 
 | | Personal machine | Work machine |
@@ -39,12 +41,32 @@ In order of preference:
 
 The work fleet is restricted to the models approved there, so the two directories differ on purpose. Do not copy the personal fleet across, and do not record the approved vendors in this repo.
 
-### Generated files
+On a work machine some work Pi settings are derived files written by setup, not edited directly. `chezmoi re-add` does nothing for a derived file, and a work-owned key may need to be set in more than one file; change the generator/source and follow `WORK.md` for the exact paths.
 
-`chezmoi/dot_config/nvim/nvim-pack-lock.json` and `chezmoi/dot_agents/dot_skill-lock.json` are written by tools. This repo owns them; the work machine takes them as-is:
+### Generated and tool-written files
 
-- On a work machine, re-add specific paths (`chezmoi re-add <target>`), never bare `chezmoi re-add`, so local lockfile churn is not captured.
-- On a merge conflict, take this repo's version: `chezmoi git -- checkout --theirs -- <path>`, then `chezmoi git -- add <path>`. This holds for a merge only; during a rebase `--ours` and `--theirs` swap, which is one reason the work flow merges.
+`chezmoi/dot_config/nvim/nvim-pack-lock.json` and `chezmoi/dot_agents/dot_skill-lock.json` are written by tools. This repo owns them; the work machine takes them as-is. Other tracked files can pick up tool-written drift too:
+
+- `~/.gitconfig` can gain values from `git config --global`.
+- `registry-roles.json` and Pi `settings.json` files can be rewritten by their tools.
+
+A bare `chezmoi apply` can overwrite such tool-written values with the source copy. Review `chezmoi status` and `chezmoi diff` before applying, back up a target that must keep local values, and pick the direction deliberately.
+
+- Re-add specific paths (`chezmoi re-add <target>`), never bare `chezmoi re-add`, so local tool-written churn is not captured.
+- Do not use `chezmoi update`: it runs `git pull --rebase --autostash` and then applies. Rebase swaps `--ours`/`--theirs` during conflicts, which is also why the work flow merges.
+- On a merge conflict, take this repo's version: `chezmoi git -- checkout --theirs -- <path>`, then `chezmoi git -- add <path>`.
+
+### Agent skills
+
+`~/.agents/skills` mixes three origins (details in the `skills-management` skill):
+
+| Origin | How it is installed | How to update |
+|--------|---------------------|---------------|
+| skills CLI | `~/.agents/.skill-lock.json` records the source (e.g. `obsidianmd/obsidian-skills`) | `skills update -g -y` (the CLI is installed with npm under fnm node, not Homebrew) |
+| uv tool | symlinks into `~/.local/share/uv/tools/<package>` (e.g. `obsidian-wiki`: `llm-wiki` and the `wiki-*` family) | `uv tool upgrade <package>` |
+| local | real directories tracked here (e.g. `chezmoi-workflows`, `skills-management`) | edit in place |
+
+After any update, re-add only the changed paths: `chezmoi re-add ~/.agents/skills/<changed paths> ~/.agents/.skill-lock.json`, then commit and push. Never commit `~/.agents/.env` — it is listed in `chezmoi/.chezmoiignore`.
 
 ### Removing a managed file
 
@@ -108,8 +130,9 @@ bob sync
 Edit the live file, then pull it into the source and push:
 
 ```bash
+chezmoi status                          # check for unrelated tool-written drift first
 chezmoi re-add ~/.config/nvim/init.lua
-chezmoi git -- add -A
+chezmoi git -- add chezmoi/dot_config/nvim/init.lua
 chezmoi git -- commit -m "nvim: <what changed>"
 chezmoi git -- push
 ```
@@ -125,6 +148,8 @@ chezmoi diff
 chezmoi apply
 chezmoi git -- push                    # to the work repo
 ```
+
+`WORK.md` in the work repo covers the work layer's own procedures (`czsync`/sync script, derived Pi settings, work-only skills).
 
 ### Work machine: work-only change
 

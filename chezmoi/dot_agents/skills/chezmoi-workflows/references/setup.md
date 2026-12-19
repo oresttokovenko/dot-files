@@ -1,5 +1,7 @@
 **Skill**: [Chezmoi Workflows](../SKILL.md)
 
+**Note for this setup**: the `git remote add` / `remote set-url` steps below are reference for initializing a brand-new machine or repo only. This dotfiles setup has one source per machine; never add the personal repo as a remote on a work machine (work machines fetch it by URL into `base/main` and merge).
+
 ## First-Time Setup
 
 ### 1. Detect Current State

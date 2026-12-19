@@ -34,7 +34,7 @@ Quick reference for chezmoi commands with expected outputs.
 | ------------------------ | ----------------------------------------- |
 | `chezmoi apply`          | Deploy source to home directory           |
 | `chezmoi apply ~/.zshrc` | Deploy single file                        |
-| `chezmoi update`         | Pull from remote + apply (single command) |
+| `chezmoi update`         | Pull from remote + apply — do NOT use in this setup (pull `--rebase` + blind apply); see section 4 of SKILL.md |
 
 ---
 
@@ -58,15 +58,28 @@ All git operations use `chezmoi git --` prefix for portability:
 chezmoi status                    # 1. Check what changed
 chezmoi diff ~/.zshrc             # 2. Review diff
 chezmoi re-add ~/.zshrc           # 3. Copy home edits into source
-chezmoi git -- add -A && chezmoi git -- commit -m "zsh: <what changed>"   # 4. Commit
-chezmoi git -- push               # 5. Push to remote
+chezmoi git -- add chezmoi/dot_zshrc   # 4. Stage only your source path
+chezmoi git -- commit -m "zsh: <what changed>"   # 5. Commit
+chezmoi git -- push               # 6. Push to remote
 ```
+
+On a work machine, work-only shell settings belong in `~/.zshrc.local`, not the shared `~/.zshrc`.
 
 ## Workflow: Sync from Remote
 
 ```bash
-chezmoi update                    # 1. Pull + apply
-chezmoi verify                    # 2. Verify success
+chezmoi git -- pull --no-rebase   # 1. Pull source changes (merge, no rebase)
+chezmoi diff                      # 2. Review what apply would change
+chezmoi apply                     # 3. Apply after review
+chezmoi verify                    # 4. Verify success
+```
+
+Do not use `chezmoi update` (pull `--rebase` + apply). On a work machine, merge the personal base instead:
+
+```bash
+chezmoi git -- fetch https://github.com/oresttokovenko/dot-files.git +main:refs/remotes/base/main
+chezmoi git -- merge base/main
+chezmoi diff && chezmoi apply && chezmoi git -- push
 ```
 
 ## Workflow: Push Changes
@@ -74,11 +87,11 @@ chezmoi verify                    # 2. Verify success
 ```bash
 chezmoi status                    # 1. See what drifted
 chezmoi re-add <target>...        # 2. Re-add only the files you meant to change
-chezmoi git -- add -A && chezmoi git -- commit -m "<scope>: <what changed>"   # 3. Commit
+chezmoi git -- add <changed source paths> && chezmoi git -- commit -m "<scope>: <what changed>"   # 3. Commit
 chezmoi git -- push               # 4. Push to remote
 ```
 
-Avoid bare `chezmoi re-add`: it captures every drifted file, including lockfiles.
+Avoid bare `chezmoi re-add`: it captures every drifted file, including lockfiles and tool-written drift (`~/.gitconfig`, `registry-roles.json`, `settings.json`).
 
 ## Workflow: Resolve Conflicts
 

@@ -42,13 +42,9 @@ perl -MJSON::PP -e '
 '
 ```
 
-(Counts on 2026-10-17: 109 skills-cli, 40 uv-tool, 5 local. Expect the numbers
-to move; expect the buckets to stay.)
-
 ## Update each origin
 
-**skills-CLI origin** — the CLI is `skills` (also runnable as `npx skills`;
-docs at skills.sh):
+**skills-CLI origin** — the CLI is `skills` (on this setup installed globally with npm under fnm node, not Homebrew; docs at skills.sh):
 
 ```bash
 skills update -g -y        # update all global skills (skip scope + confirm prompts)
