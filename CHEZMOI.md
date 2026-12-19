@@ -30,10 +30,8 @@ In order of preference:
 | `~/.gitconfig.local` | Work repo only | Work email, commit signing key |
 | `~/.config/pi/agent/**` | This repo | Personal Pi config. Source dir carries `private_` so the directory stays 700 |
 | `~/.config/pi/work-agent/**` | Work repo only | Work Pi config and models |
-| `~/.config/claude/**` | Work repo only | Work-specific tool configs |
 | `~/.config/nvim/**` | This repo | Includes `nvim-version` (the bob-tracked Neovim version) |
 | `~/Library/Application Support/bob/config.json` | Not managed | Recreate per machine, see [Neovim version (bob)](#neovim-version-bob) |
-| `~/.config/amp/**` | Not managed | `setup.sh` installs amp; config stays machine-local |
 
 ### Pi agent directories
 
@@ -54,7 +52,7 @@ The repo root is a plain git repository, not the chezmoi source root:
 
 - `chezmoi/`: the actual chezmoi source tree (see `.chezmoiroot`); target paths are relative to it
 - `Brewfile`, `Brewfile.personal`, `Brewfile.work`: Homebrew bundles (see below)
-- `setup.sh`: new-machine bootstrap; installs Homebrew, runs `brew bundle --file=Brewfile`, installs amp (curl) and pi
+- `setup.sh`: new-machine bootstrap; installs Homebrew, runs `brew bundle --file=Brewfile`, then tools not in Homebrew (pi, perlbrew, SDKMAN!, obsidian-wiki, harlequin)
 - `macos.sh`: macOS defaults / configuration script
 - `CHEZMOI.md`: this file
 

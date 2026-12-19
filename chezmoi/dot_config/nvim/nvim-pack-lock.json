@@ -4,14 +4,6 @@
       "rev": "8f449f085441b134cc7c14f7b4cb55b881f6871a",
       "src": "https://github.com/L3MON4D3/LuaSnip"
     },
-    "amp.nvim": {
-      "rev": "01ede44322220da5dc0b73ad8ace328a5ec1f5bf",
-      "src": "https://github.com/sourcegraph/amp.nvim"
-    },
-    "claudecode.nvim": {
-      "rev": "15e37a55c12f98e0f9e8a064192b8db513643457",
-      "src": "https://github.com/coder/claudecode.nvim"
-    },
     "cmp-buffer": {
       "rev": "b74fab3",
       "src": "https://github.com/hrsh7th/cmp-buffer"

@@ -27,10 +27,6 @@ else
 fi
 
 # Install tools not available via Homebrew
-InstallAmp() {
-    curl -fsSL https://ampcode.com/install.sh | bash
-}
-
 # perlbrew: perl version manager. Installs to ~/perl5/perlbrew (not on PATH —
 # dot_zshrc sources its etc/bashrc). The installer needs a system perl to run.
 InstallPerlbrew() {
@@ -69,11 +65,6 @@ InstallHarlequin() {
     # --with into an existing install adds the adapter deps in place.
     uv tool install --upgrade --with harlequin-snowflake --with harlequin-databricks harlequin
 }
-
-if ! command -v amp >/dev/null 2>&1; then
-    echo "Installing Amp..."
-    InstallAmp
-fi
 
 if [ ! -d "$HOME/.sdkman/bin" ]; then
     echo "Installing SDKMAN!..."
