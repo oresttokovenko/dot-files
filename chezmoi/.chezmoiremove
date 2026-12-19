@@ -1,0 +1,18 @@
+# Targets this repo used to manage and dropped on purpose. `chezmoi apply`
+# deletes any copy still on a machine; a managed file always wins over this list.
+# Only list paths nothing will reinstall: not skills the skills CLI or
+# obsidian-wiki still installs.
+.agents/AGENTS.md
+.agents/skills/baseline-ui
+.agents/skills/ponymail/ponymail.sh
+.config/nvim/.chezmoiignore
+.config/nvim/.claude
+.config/nvim/autoload/db/adapter/duckdb_custom.vim
+.config/nvim/lua/lsp/basedpyright.lua
+.config/nvim/lua/lsp/clangd.lua
+.config/nvim/lua/lsp/ruff.lua
+.config/nvim/lua/lsp/sqlls.lua
+.config/nvim/lua/plugins/amp.lua
+.config/nvim/lua/plugins/claudecode.lua
+.config/nvim/lua/plugins/dadbod.lua
+.config/pi/agent/extensions/model-failover.ts
