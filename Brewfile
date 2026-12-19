@@ -22,6 +22,7 @@ brew "gifsicle"                        # GIF image optimizer and editor
 brew "herdr"                           # Agent multiplexer for the terminal
 brew "hexyl"                           # Command-line hex viewer
 brew "hunk"                            # Git hunk management and diff tooling
+brew "tuicr"                           # Code review TUI with vim keybindings
 brew "glow"                            # Markdown renderer for the terminal
 brew "googleworkspace-cli"             # Google Workspace CLI
 brew "xh"                              # HTTP client, httpie replacement
