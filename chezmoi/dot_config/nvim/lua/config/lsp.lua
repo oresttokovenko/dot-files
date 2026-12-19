@@ -13,10 +13,12 @@ local ensure_installed = {
   "ruff",
   "pyright",
   "ty",
+  "pyrefly",
   "tinymist",
   "html-lsp",
   "css-lsp",
   "typescript-language-server",
+  "astro-language-server",
   "kotlin-language-server",
   "gopls",
   "sqruff",
@@ -73,6 +75,7 @@ require("lsp.tinymist")
 require("lsp.html")
 require("lsp.cssls")
 require("lsp.ts_ls")
+require("lsp.astro")
 require("lsp.kotlin_language_server")
 require("lsp.gopls")
 require("lsp.sqruff")
