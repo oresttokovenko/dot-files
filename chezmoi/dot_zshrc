@@ -153,17 +153,6 @@ branchify() {
   echo "$result" | pbcopy
 }
 
-# One-off CLI question to the cheap model: llm "how do I use rg to ..."
-# -nt + a 60-token system prompt skips pi's 23.7k-token coding-agent prompt and its
-# tool schemas, which dominate latency. :high, not :low — simple questions think
-# the same either way (~0.4s apart) but :low hedges and gets facts wrong. True
-# non-reasoning is unavailable: this model maps :off to nothing. Median to first
-# answer 2026-11-18: 3.6s here vs 11.2s for the full agent prompt at :max.
-llm() {
-  pi -p -nt --system-prompt 'Answer briefly and concretely. Shell/CLI expert.' \
-    --model opencode-go/deepseek-v4.1-flash:high -- "$*"
-}
-
 # Modern Tree replacement
 tree() {
   local level=${1:-2}
@@ -209,6 +198,11 @@ command -v rbenv >/dev/null && eval "$(rbenv init - zsh)"
 
 # Optional machine-local overrides
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+
+# pi-better-render hardcodes ~/.pi/agent/better-render; redirect it into PI_CODING_AGENT_DIR
+# (after .zshrc.local, which may override PI_CODING_AGENT_DIR on work machines)
+export PI_BETTER_RENDER_DEPS_DIR="$PI_CODING_AGENT_DIR/better-render/deps"
+export PI_BETTER_RENDER_FONTS_DIR="$PI_CODING_AGENT_DIR/better-render/fonts"
 
 # Colima hosts its Docker socket outside the standard path; Testcontainers & co.
 # only check $DOCKER_HOST and /var/run/docker.sock, never docker contexts.
