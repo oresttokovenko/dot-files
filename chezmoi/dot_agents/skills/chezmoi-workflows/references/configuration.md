@@ -6,13 +6,12 @@
 
 ```toml
 [edit]
-command = "hx"            # Your preferred editor (vim, nvim, code, etc.)
+# command defaults to $EDITOR; set it only to override
 apply = false             # Manual apply after review
 
 [git]
-autoadd = true            # Auto-stage changes on chezmoi add
-autocommit = true         # Auto-commit on add/apply
-autopush = false          # Manual push for review before sync
+autoCommit = false        # Default; commit explicitly with chezmoi git -- commit
+autoPush = false          # Default; push explicitly after review
 
 [add]
 secrets = "error"         # Fail-fast on detected secrets
@@ -22,8 +21,8 @@ secrets = "error"         # Fail-fast on detected secrets
 
 | Setting      | Value     | Effect                                                 |
 | ------------ | --------- | ------------------------------------------------------ |
-| `autocommit` | `true`    | Automatic commits on `chezmoi add` and `chezmoi apply` |
-| `autopush`   | `false`   | Manual push allows review before remote sync           |
+| `autoCommit` | `false`   | Nothing commits by itself; commit with `chezmoi git -- commit` |
+| `autoPush`   | `false`   | Manual push allows review before remote sync           |
 | `secrets`    | `"error"` | Fail-fast on detected secrets (recommended)            |
 
 ---

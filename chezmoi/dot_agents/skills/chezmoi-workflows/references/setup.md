@@ -112,13 +112,12 @@ Match host github.com exec "pwd | grep -qE '/(personal|private)/'"
 
 ```toml
 [edit]
-command = "hx"            # Or vim, nvim, code, etc.
+# command defaults to $EDITOR; set it only to override
 apply = false             # Manual apply after review
 
 [git]
-autoadd = true            # Auto-stage on chezmoi add
-autocommit = true         # Auto-commit on add/apply
-autopush = false          # Manual push for review
+autoCommit = false        # Default; commit explicitly with chezmoi git -- commit
+autoPush = false          # Default; push explicitly after review
 
 [add]
 encrypt = false           # Set true for age/gpg encryption

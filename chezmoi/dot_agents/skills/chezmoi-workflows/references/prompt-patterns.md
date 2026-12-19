@@ -22,8 +22,8 @@ Quick reference for chezmoi commands with expected outputs.
 
 | Command                   | Effect                                         |
 | ------------------------- | ---------------------------------------------- |
-| `chezmoi add ~/.zshrc`    | Add file to source, auto-commits if configured |
-| `chezmoi re-add`          | Re-add all managed files that changed          |
+| `chezmoi add ~/.zshrc`    | Add file to source (commit separately)         |
+| `chezmoi re-add ~/.zshrc` | Copy a managed file's home edits into source (skips templates) |
 | `chezmoi forget ~/.zshrc` | Stop tracking file (keeps in home)             |
 
 ---
@@ -57,8 +57,9 @@ All git operations use `chezmoi git --` prefix for portability:
 ```bash
 chezmoi status                    # 1. Check what changed
 chezmoi diff ~/.zshrc             # 2. Review diff
-chezmoi add ~/.zshrc              # 3. Add (auto-commits)
-chezmoi git -- push               # 4. Push to remote
+chezmoi re-add ~/.zshrc           # 3. Copy home edits into source
+chezmoi git -- add -A && chezmoi git -- commit -m "zsh: <what changed>"   # 4. Commit
+chezmoi git -- push               # 5. Push to remote
 ```
 
 ## Workflow: Sync from Remote
@@ -68,12 +69,16 @@ chezmoi update                    # 1. Pull + apply
 chezmoi verify                    # 2. Verify success
 ```
 
-## Workflow: Push All Changes
+## Workflow: Push Changes
 
 ```bash
-chezmoi re-add                    # 1. Re-add all managed files
-chezmoi git -- push               # 2. Push to remote
+chezmoi status                    # 1. See what drifted
+chezmoi re-add <target>...        # 2. Re-add only the files you meant to change
+chezmoi git -- add -A && chezmoi git -- commit -m "<scope>: <what changed>"   # 3. Commit
+chezmoi git -- push               # 4. Push to remote
 ```
+
+Avoid bare `chezmoi re-add`: it captures every drifted file, including lockfiles.
 
 ## Workflow: Resolve Conflicts
 

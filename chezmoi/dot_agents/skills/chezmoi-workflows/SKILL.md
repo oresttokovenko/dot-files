@@ -63,15 +63,19 @@ quietly downgrades live config, and the old content is not in git.
 
 ## 2. Track File Changes
 
-After editing a config file, add it to chezmoi:
+After editing a managed file in place, copy it back into the source and commit.
+`git.autoCommit` is off by default, so nothing commits by itself:
 
 ```bash
 chezmoi status                         # 1. Verify file shows as modified
 chezmoi diff ~/.zshrc                  # 2. Review changes
-chezmoi add ~/.zshrc                   # 3. Add to source (auto-commits if configured)
-chezmoi git -- log -1 --oneline        # 4. Verify commit created
-chezmoi git -- push                    # 5. Push to remote
+chezmoi re-add ~/.zshrc                # 3. Copy the home file into source
+chezmoi git -- add -A                  # 4. Stage
+chezmoi git -- commit -m "zsh: <what changed>"   # 5. Commit
+chezmoi git -- push                    # 6. Push to remote
 ```
+
+`re-add` skips templates (`*.tmpl`); edit those with `chezmoi edit <target>`.
 
 ### Repo-root assets are not managed files
 
@@ -101,7 +105,8 @@ Add a previously untracked config file:
 ```bash
 chezmoi add ~/.config/app/config.toml  # 1. Add file to source
 chezmoi managed | grep app             # 2. Verify in managed list
-chezmoi git -- push                    # 3. Push to remote
+chezmoi git -- add -A && chezmoi git -- commit -m "app: track config"   # 3. Commit
+chezmoi git -- push                    # 4. Push to remote
 ```
 
 ---
@@ -118,15 +123,19 @@ chezmoi status                         # 3. Confirm no drift
 
 ---
 
-## 5. Push All Changes
+## 5. Push Changes
 
-Bulk sync all modified tracked files to remote:
+Re-add only the files you meant to change, by path:
 
 ```bash
 chezmoi status                         # 1. Review all drift
-chezmoi re-add                         # 2. Re-add all managed files (auto-commits)
-chezmoi git -- push                    # 3. Push to remote
+chezmoi re-add ~/.zshrc ~/.config/nvim/init.lua   # 2. Re-add the intended files
+chezmoi git -- add -A && chezmoi git -- commit -m "<scope>: <what changed>"   # 3. Commit
+chezmoi git -- push                    # 4. Push to remote
 ```
+
+Avoid bare `chezmoi re-add`: it captures every drifted file, including lockfiles
+and settings that tools rewrite on their own.
 
 ---
 
@@ -229,8 +238,9 @@ Stop tracking a file without deleting it from home directory:
 ```bash
 chezmoi managed | grep config.local     # 1. Confirm file is tracked
 chezmoi forget --force ~/.config/app/config.local.toml  # 2. Remove from source (--force skips TTY prompt)
-chezmoi git -- push                     # 3. Push removal to remote
-ls ~/.config/app/config.local.toml      # 4. Verify file still exists in home
+chezmoi git -- add -A && chezmoi git -- commit -m "app: stop tracking config.local"   # 3. Commit removal
+chezmoi git -- push                     # 4. Push removal to remote
+ls ~/.config/app/config.local.toml      # 5. Verify file still exists in home
 ```
 
 **When to use**: Machine-specific configs, files with secrets that shouldn't be synced, files accidentally added.
@@ -245,7 +255,7 @@ Create OS/architecture-conditional configs using Go templates:
 
 ```bash
 chezmoi add --template ~/.config/app/config.toml  # 1. Add as template (creates .tmpl suffix in source)
-chezmoi edit ~/.config/app/config.toml             # 2. Edit template in $EDITOR (helix)
+chezmoi edit ~/.config/app/config.toml             # 2. Edit template in $EDITOR
 chezmoi diff ~/.config/app/config.toml             # 3. Preview what would change
 chezmoi apply ~/.config/app/config.toml            # 4. Apply rendered template to home
 ```
@@ -313,9 +323,9 @@ chezmoi doctor                         # Full diagnostic — checks all componen
 | Check        | Expected                                       | Meaning if failing                 |
 | ------------ | ---------------------------------------------- | ---------------------------------- |
 | config-file  | `found ~/.config/chezmoi/chezmoi.toml`         | Config missing or wrong path       |
-| source-dir   | `~/own/dotfiles is a git working tree (clean)` | Source dirty or not a git repo     |
+| source-dir   | `~/.local/share/chezmoi is a git working tree (clean)` | Source dirty or not a git repo     |
 | git-command  | `found /opt/homebrew/bin/git`                  | Git not installed                  |
-| edit-command | `found /opt/homebrew/bin/hx`                   | Editor not configured              |
+| edit-command | `found <path to $EDITOR>`                      | Editor not configured              |
 | 1password    | `found /opt/homebrew/bin/op`                   | 1Password CLI needed for templates |
 | age/gpg      | `info` = optional                              | Only needed for encrypted files    |
 
