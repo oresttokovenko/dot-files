@@ -34,6 +34,35 @@ InstallPerlbrew() {
     "$HOME/perl5/perlbrew/bin/perlbrew" init
 }
 
+# CPAN modules used by the pi agent tooling and vault scripts.
+# HTTP::Tiny ships with Perl; listed so the check documents it as required.
+PERL_MODULES=(
+    JSON::XS
+    YAML::XS
+    Text::CSV_XS
+    TOML::Tiny
+    XML::LibXML
+    IO::Socket::SSL
+    Mojolicious
+    DBI
+    DBD::SQLite
+    Path::Tiny
+    HTTP::Tiny
+)
+
+InstallPerlModules() {
+    local module missing=()
+    for module in "${PERL_MODULES[@]}"; do
+        "$HOME/perl5/perlbrew/bin/perlbrew" exec perl -M"$module" -e1 >/dev/null 2>&1 \
+            || missing+=("$module")
+    done
+    if [ "${#missing[@]}" -eq 0 ]; then
+        return
+    fi
+    echo "Installing CPAN modules: ${missing[*]}"
+    "$HOME/perl5/perlbrew/bin/perlbrew" exec cpanm --notest "${missing[@]}"
+}
+
 InstallSdkman() {
     # The installer needs Bash 4+, which macOS's system Bash (3.2) predates;
     # Homebrew's Bash is installed above, so prefer it when present.
@@ -75,6 +104,8 @@ if [ ! -x "$HOME/perl5/perlbrew/bin/perlbrew" ]; then
     echo "Installing perlbrew..."
     InstallPerlbrew
 fi
+
+InstallPerlModules
 
 # Pi extensions (tool guards) use npm deps via a package.json next to the
 # extension files; node_modules is not synced by chezmoi, so install here.
