@@ -1,107 +1,107 @@
 # CLI Tools
-brew "awscli"                          # AWS command line interface — also speaks to rustfs via polaris-local profile in ~/.aws/config (AWS_PROFILE=polaris-local)
-brew "bat"                             # cat with syntax highlighting
-brew "bob"                             # Neovim version manager
-brew "btop"                            # Resource monitor (CPU, memory, etc.)
-brew "cloudflare-speed-cli"            # Internet speed test via Cloudflare
-brew "chezmoi"                         # Manage your dotfiles across multiple machines
-brew "colima"                          # Container runtime for Docker or Containerd
-brew "docker"                          # Docker CLI (container platform)
-brew "docker-compose"                  # Docker multi-container orchestration
-brew "duckdb"                          # Analytical in-process SQL database (think SQLite for analytics)
-brew "lazydocker"                      # TUI for docker
-brew "k9s"                             # TUI for kubernetes
-brew "eza"                             # Modern alternative for ls
-brew "fastfetch"                       # System information tool
-brew "fd"                              # Modern alternative to find
-brew "ffmpeg"                          # Video/audio converter and processor
-brew "fzf"                             # Fuzzy finder, used to enhance history
-brew "gdu"                             # Disk usage analyzer
-brew "gh"                              # GitHub CLI
-brew "gifsicle"                        # GIF image optimizer and editor
-brew "herdr"                           # Agent multiplexer for the terminal
-brew "hexyl"                           # Command-line hex viewer
-brew "hunk"                            # Git hunk management and diff tooling
-brew "tuicr"                           # Code review TUI with vim keybindings
-brew "glow"                            # Markdown renderer for the terminal
-brew "googleworkspace-cli"             # Google Workspace CLI
-brew "xh"                              # HTTP client, httpie replacement
-brew "jq"                              # JSON processor
-brew "jump"                            # Quick directory navigation
-brew "just"                            # Command runner
-brew "meson"                           # Build system
-brew "pkl"                             # Apple's configuration language
-brew "prek"                            # Git hook manager (pre-commit compatible)
-brew "ripgrep"                         # Modern alternative for grep
-brew "skills"                          # Skill/task management CLI
-brew "rsync"                           # File synchronization tool
-brew "starship"                        # Shell prompt customization
-brew "tdf"                             # TUI PDF Viewer
-brew "wget"                            # File downloader
-brew "yt-dlp"                          # Video downloader
+brew "awscli"                             # AWS command line interface — also speaks to rustfs via polaris-local profile in ~/.aws/config (AWS_PROFILE=polaris-local)
+brew "bat"                                # cat with syntax highlighting
+brew "bob"                                # Neovim version manager
+brew "btop"                               # Resource monitor (CPU, memory, etc.)
+brew "cloudflare-speed-cli"               # Internet speed test via Cloudflare
+brew "chezmoi"                            # Manage your dotfiles across multiple machines
+brew "colima"                             # Container runtime for Docker or Containerd
+brew "docker"                             # Docker CLI (container platform)
+brew "docker-compose"                     # Docker multi-container orchestration
+brew "duckdb"                             # Analytical in-process SQL database (think SQLite for analytics)
+brew "lazydocker"                         # TUI for docker
+brew "k9s"                                # TUI for kubernetes
+brew "eza"                                # Modern alternative for ls
+brew "fastfetch"                          # System information tool
+brew "fd"                                 # Modern alternative to find
+brew "ffmpeg"                             # Video/audio converter and processor
+brew "fzf"                                # Fuzzy finder, used to enhance history
+brew "gdu"                                # Disk usage analyzer
+brew "gh"                                 # GitHub CLI
+brew "gifsicle"                           # GIF image optimizer and editor
+brew "herdr"                              # Agent multiplexer for the terminal
+brew "hexyl"                              # Command-line hex viewer
+brew "hunk"                               # Git hunk management and diff tooling
+brew "tuicr"                              # Code review TUI with vim keybindings
+brew "glow"                               # Markdown renderer for the terminal
+brew "googleworkspace-cli"                # Google Workspace CLI
+brew "xh"                                 # HTTP client, httpie replacement
+brew "jq"                                 # JSON processor
+brew "jump"                               # Quick directory navigation
+brew "just"                               # Command runner
+brew "meson"                              # Build system
+brew "pkl"                                # Apple's configuration language
+brew "prek"                               # Git hook manager (pre-commit compatible)
+brew "ripgrep"                            # Modern alternative for grep
+brew "skills"                             # Skill/task management CLI
+brew "rsync"                              # File synchronization tool
+brew "starship"                           # Shell prompt customization
+brew "tdf"                                # TUI PDF Viewer
+brew "wget"                               # File downloader
+brew "yt-dlp"                             # Video downloader
 
 # Formal Specification
-brew "alloy-analyzer"                  # Alloy formal specification language and LSP
-brew "quint"                           # Quint formal specification language and LSP
+brew "alloy-analyzer"                     # Alloy formal specification language and LSP
+brew "quint"                              # Quint formal specification language and LSP
 
 # C / C++
-brew "gcc"                             # GNU Compiler Collection
-brew "llvm"                            # LLVM tools (clang-tidy); keg-only, appended to PATH so Apple clang stays default
+brew "gcc"                                # GNU Compiler Collection
+brew "llvm"                               # LLVM tools (clang-tidy); keg-only, appended to PATH so Apple clang stays default
 
 # JavaScript / TypeScript
-brew "bun"                             # JavaScript/TypeScript runtime
-brew "fnm"                             # Node.js version manager
+brew "bun"                                # JavaScript/TypeScript runtime
+brew "fnm"                                # Node.js version manager
 
 # Go
-brew "go"                              # Go programming language
-brew "golangci-lint"                   # Go linter
+brew "go"                                 # Go programming language
+brew "golangci-lint"                      # Go linter
 
 # OCaml
-brew "opam"                            # OCaml package manager
+brew "opam"                               # OCaml package manager
 
 # Python
-brew "poetry"                          # Legacy Python packaging
-brew "uv"                              # Modern Python packaging
+brew "poetry"                             # Legacy Python packaging
+brew "uv"                                 # Modern Python packaging
 
 # Ruby
-brew "rbenv"                           # Ruby version manager
-brew "ruby-build"                      # Ruby version builder (required by rbenv)
+brew "rbenv"                              # Ruby version manager
+brew "ruby-build"                         # Ruby version builder (required by rbenv)
 
 # Rust
-brew "rustup"                          # Rust toolchain manager
-brew "cargo-nextest"                   # Rust test runner
+brew "rustup"                             # Rust toolchain manager
+brew "cargo-nextest"                      # Rust test runner
 
 # Lua
-brew "stylua"                          # Lua formatter
-brew "luacheck"                        # Lua linter
+brew "stylua"                             # Lua formatter
+brew "luacheck"                           # Lua linter
 
 # Shell
-brew "shellcheck"                      # Shell script linter
-brew "shfmt"                           # Shell formatter (pairs with shellcheck)
+brew "shellcheck"                         # Shell script linter
+brew "shfmt"                              # Shell formatter (pairs with shellcheck)
 
 # Typst
-brew "typst"                           # Modern alternative to LaTeX
-brew "typstyle"                        # Typst formatter
+brew "typst"                              # Modern alternative to LaTeX
+brew "typstyle"                           # Typst formatter
 
 # Lean
-brew "elan-init"                       # Lean toolchain manager (provides lean, lake, elan)
+brew "elan-init"                          # Lean toolchain manager (provides lean, lake, elan)
 
 # General
-cask "appcleaner"                      # App uninstaller
-cask "caffeine"                        # Prevent sleep
-cask "chatgpt"                         # OpenAI ChatGPT desktop app
-cask "claude"                          # Anthropic Claude desktop app
-cask "font-jetbrains-mono-nerd-font"   # Nerd Font for terminal/editor
+cask "appcleaner"                         # App uninstaller
+cask "caffeine"                           # Prevent sleep
+cask "chatgpt"                            # OpenAI ChatGPT desktop app
+cask "claude"                             # Anthropic Claude desktop app
+cask "font-jetbrains-mono-nerd-font"      # Nerd Font for terminal/editor
 cask "font-sf-mono-nerd-font-ligaturized" # Nerd Font for terminal/editor
-cask "ghostty"                         # Terminal emulator
-cask "keycastr"                        # Keystroke visualizer
-cask "keymapp"                         # ZSA keyboard configurator
-cask "ladybird"                        # Web browser with an independent engine
-cask "microsoft-teams"                 # Team messaging
-cask "obsidian"                        # Knowledge base and note-taking
-cask "openinterminal"                  # Open terminal from Finder
-cask "openlogi"                        # Logitech device manager (open source)
-cask "rectangle"                       # Window management
-cask "spotify"                         # Music streaming
-cask "the-unarchiver"                  # Archive extraction
-cask "zed"                             # Code editor
+cask "ghostty"                            # Terminal emulator
+cask "keycastr"                           # Keystroke visualizer
+cask "keymapp"                            # ZSA keyboard configurator
+cask "ladybird"                           # Web browser with an independent engine
+cask "microsoft-teams"                    # Team messaging
+cask "obsidian"                           # Knowledge base and note-taking
+cask "openinterminal"                     # Open terminal from Finder
+cask "openlogi"                           # Logitech device manager (open source)
+cask "rectangle"                          # Window management
+cask "spotify"                            # Music streaming
+cask "the-unarchiver"                     # Archive extraction
+cask "zed"                                # Code editor
