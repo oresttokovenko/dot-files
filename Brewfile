@@ -94,6 +94,7 @@ cask "claude"                             # Anthropic Claude desktop app
 cask "font-jetbrains-mono-nerd-font"      # Nerd Font for terminal/editor
 cask "font-sf-mono-nerd-font-ligaturized" # Nerd Font for terminal/editor
 cask "ghostty"                            # Terminal emulator
+cask "anomalyco/tap/hex", trusted: true   # On-device voice dictation
 cask "keycastr"                           # Keystroke visualizer
 cask "keymapp"                            # ZSA keyboard configurator
 cask "ladybird"                           # Web browser with an independent engine
