@@ -115,6 +115,7 @@ ZVM_VI_INSERT_ESCAPE_BINDKEY=jk
 # Keybindings that must be set AFTER zsh-vi-mode loads (it overwrites all keymaps on init)
 zvm_after_init() {
   bindkey '^R' fzf-history-widget
+  bindkey -M menuselect '^R' fzf-history-widget
   bindkey '^O' edit-command-line
 }
 
@@ -139,7 +140,7 @@ zinit wait lucid for \
   OMZP::command-not-found
 
 # Load zsh-syntax-highlighting (must load after zsh-autocomplete and zsh-vi-mode)
-zinit wait lucid light-mode for zsh-users/zsh-syntax-highlighting
+zinit wait lucid light-mode atload'zvm_init' for zsh-users/zsh-syntax-highlighting
 
 # Alias to update all Zinit plugins easily
 alias zinit-update='zinit self-update && zinit update --parallel'
